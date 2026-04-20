@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: majestic-kailash-cd091d0e7d-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: majestic-kailash-cd091d0e7d
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

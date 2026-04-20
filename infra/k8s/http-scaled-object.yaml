@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: majestic-kailash-cd091d0e7d-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-central-1-backstractelb-a05ff1-coll-3dc3b7d7f9594af0982a73338f0956e1/ # e.g. /infallible-naveen-... majestic-kailash-cd091d0e7d/
+  scaleTargetRef:
+    name: majestic-kailash-cd091d0e7d-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: majestic-kailash-cd091d0e7d-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
